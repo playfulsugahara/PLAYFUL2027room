@@ -57,7 +57,7 @@ window.SITE = {
       ],
       related: ["k-gokigen", "k-zero", "ar-1004", "a-1004"]
     },
-    { n: 3, date: "2026-12-13", dow: "日", time: "21:00〜23:00", title: "感情②", theme: "無価値感・焦燥感とのつきあい方", youtube: "", slides: null, points: [], related: [] },
+    { n: 3, date: "2026-12-13", dow: "日", time: "21:00〜23:00", title: "感情②", theme: "感情のセンサーを読み解く", youtube: "", slides: null, points: [], related: [] },
     { n: 4, date: "2026-12-28", dow: "月", time: "21:00〜23:00", title: "コンセプト設計", theme: "ホロスコープで、コンセプト設計（講義＋ワーク）", youtube: "", slides: null, points: [], related: [] },
     { n: 5, date: "2027-01-13", dow: "水", time: "21:00〜23:00", title: "最終回", theme: "2027年のコンセプトを手に、行動の波に乗る", youtube: "", slides: null, points: [], related: [] }
   ],
