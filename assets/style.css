@@ -455,3 +455,18 @@ h1 .h1sub{display:block;font-size:.58em;font-weight:500;margin-top:6px;letter-sp
 .g-dict .note-body p::before{content:"📕 ";}
 
 .g-draft{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:0 10px;line-height:1.8}
+
+/* Stella Scope の入口（zoom.html の「この回で使ったアプリ」）。書体・色・ボタンはアプリ本体（v54）に合わせる */
+.stella{--ink2:#25234a;position:relative;isolation:isolate;overflow:hidden;margin-top:14px;padding:44px 22px 34px;border-radius:24px;text-align:center;color:var(--ink2);
+  background:radial-gradient(60% 46% at 100% 42%,#fdc9b0,transparent 72%),radial-gradient(55% 40% at 2% 74%,#b4e4d8,transparent 74%),radial-gradient(60% 44% at 66% 100%,#efc6ee,transparent 74%),radial-gradient(60% 50% at 30% 0%,#d3cdf8,transparent 78%),#ddd0ee}
+.stella::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.3;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stella .orb{position:relative;display:grid;place-items:center;width:104px;height:104px;margin:0 auto 26px;border-radius:50%;isolation:isolate}
+.stella .orb::before{content:"";position:absolute;inset:-7px;z-index:-2;border-radius:50%;background:conic-gradient(#4aa8ff,#7a5cff 25%,#ff6bd0 42%,#ff8f8a 55%,#ffa06a 68%,#4fd0b8 82%,#4aa8ff);filter:blur(11px)}
+.stella .orb::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:#fffdfe}
+.stella .orb svg{width:60px;fill:var(--ink2)}
+.stella h3{font:400 clamp(44px,12.5vw,64px)/1.1 "Italiana","Zen Old Mincho",serif;letter-spacing:.01em}
+.stella p{margin:16px auto 24px;max-width:30em;font-size:16px;font-weight:500;line-height:1.85;word-break:auto-phrase;text-wrap:balance}
+.stella p span{display:block}
+.stella .go{display:flex;align-items:center;justify-content:center;max-width:340px;min-height:56px;margin:0 auto;padding:0 20px;border-radius:12px;background:var(--ink2);color:#fff;text-decoration:none;font:500 18px/1.4 "Italiana","Zen Old Mincho","Hiragino Mincho ProN",serif;letter-spacing:.07em}
+.stella .go:hover{background:#38356a}
+.stella .gd{display:inline-block;margin-top:14px;padding:8px;color:var(--ink2);font-weight:500;text-underline-offset:4px}

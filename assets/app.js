@@ -153,7 +153,7 @@
     /* この回で使ったアプリ（sessions の apps: [{ name, desc, url, guide }]）。guide（使い方ページ）は空なら出さない */
     if (s.apps && s.apps.length && $("#appsSec")) {
       $("#appsSec").hidden = false;
-      $("#apps").innerHTML = s.apps.map((x) => `<p><b>${esc(x.name)}</b><br>${esc(x.desc)}</p><p class="row"><a class="btn blue" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)} をひらく ↗</a>${x.guide ? `<a class="btn ghost" href="${esc(x.guide)}">使い方を見る</a>` : ""}</p>`).join("");
+      $("#apps").innerHTML = s.apps.map((x) => `<div class="stella"><span class="orb" aria-hidden="true"><svg viewBox="-26 -26 52 52"><path d="M2.00 -0.20L19.00 -1.20L19.00 1.20L2.00 0.20ZM1.56 1.27L10.22 8.87L8.87 10.22L1.27 1.56ZM0.20 2.00L1.40 25.50L-1.40 25.50L-0.20 2.00ZM-1.27 1.56L-8.87 10.22L-10.22 8.87L-1.56 1.27ZM-2.00 0.20L-19.00 1.20L-19.00 -1.20L-2.00 -0.20ZM-1.56 -1.27L-10.22 -8.87L-8.87 -10.22L-1.27 -1.56ZM-0.20 -2.00L-1.40 -25.50L1.40 -25.50L0.20 -2.00ZM1.27 -1.56L8.87 -10.22L10.22 -8.87L1.56 -1.27Z"/></svg></span><h3>${esc(x.name)}</h3><p>${x.desc.map((l) => `<span>${esc(l)}</span>`).join("")}</p><a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)} をひらく</a>${x.guide ? `<a class="gd" href="${esc(x.guide)}">使い方を見る</a>` : ""}</div>`).join("");
     }
 
     if (s.slides) slides(s.slides); else $("#slidesSec").hidden = true;

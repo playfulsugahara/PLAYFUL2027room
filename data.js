@@ -79,7 +79,7 @@ window.SITE = {
       title: "コンセプト設計", theme: "ホロスコープで、コンセプト設計（講義＋ワーク）",
       youtube: "", dur: "",
       /* apps：この回で使ったアプリの入口（動画の下に出る）。guide は使い方ページができたら入れる */
-      apps: [{ name: "Stella Scope", desc: "カードを選んで進むと、自分のコンセプトと2027年のプランができるアプリ。自動で保存されるので、いつでも続きからひらけます", url: "https://playfulsugahara.github.io/stella-scope/", guide: "" }],
+      apps: [{ name: "Stella Scope", desc: ["カードを選んで進むと、自分のコンセプトと2027年のプランができるアプリ。", "自動で保存されるので、いつでも続きからひらけます"], url: "https://playfulsugahara.github.io/stella-scope/", guide: "" }],
       slides: { dir: "slides/20261228", count: 25 },
       points: [
         "コンセプトは行動指針。「やる」「やらない」が選びやすくなって、自分が運転席に座る",
