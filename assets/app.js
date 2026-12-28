@@ -151,6 +151,8 @@
       ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="第${s.n}回 講義アーカイブ" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="row"><a class="btn ghost" href="${esc(s.youtube)}" target="_blank" rel="noopener">YouTubeで開く ↗</a>${s.dur ? `<span class="vdur">▶ 動画 ${esc(s.dur)}</span>` : ""}</p>`
       : `<div class="video wait"><p>講義の動画は準備中です。<br>アップされたら、ここで見られます。</p></div>`;
 
+    if (id && s.chapters) chapters(s.chapters, id);
+
     /* この回で使ったアプリ（sessions の apps: [{ name, desc, url, guide }]）。guide（使い方ページ）は空なら出さない */
     if (s.apps && s.apps.length && $("#appsSec")) {
       $("#appsSec").hidden = false;
@@ -164,6 +166,25 @@
 
     const rel = s.related.map((rid) => S.items.find((it) => it.id === rid)).filter(Boolean);
     if (rel.length) $("#related").innerHTML = rel.map((x) => itemHTML(x)).join(""); else $("#relSec").hidden = true; /* map の番号が snip に入らないように */
+  }
+
+  /* 動画の目次（sessions の chapters: [{ name, items: [["分:秒", 見出し]] }]）。動画があるときだけ出る */
+  function chapters(groups, id) {
+    const box = $("#chapters"), frame = $(".video iframe");
+    if (!box || !frame) return;
+    const sec = (t) => t.split(":").reduce((a, x) => a * 60 + +x, 0);
+    box.hidden = false;
+    box.innerHTML = `<h3>動画の目次</h3><p class="muted">見たいところに触れると、そこから再生できます。</p>`
+      + groups.map((g, i) => `<details${i ? "" : " open"}><summary><span>${esc(g.name)}</span><small>${esc(g.items[0][0])}〜</small></summary><ul>${g.items.map(([t, l]) =>
+        `<li><button type="button" data-s="${sec(t)}"><b>${esc(t)}</b><span>${esc(l)}</span></button></li>`).join("")}</ul></details>`).join("");
+    box.onclick = (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-current", x === b));
+      frame.allow = "autoplay; " + frame.allow.replace("autoplay; ", "");
+      frame.loading = "eager";
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&autoplay=1&start=${b.dataset.s}`;
+      frame.closest(".video").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
   }
 
   function slides({ dir, count }) {
