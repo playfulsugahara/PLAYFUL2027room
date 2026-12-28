@@ -10,6 +10,7 @@ window.SITE = {
      date から7日間は「NEW」が自動で付く ／ href は押したときの行き先（空なら押せない1行）
   ------------------------------------------------- */
   news: [
+    { date: "2026-12-29", text: "Stella Scope の使い方ページができました", href: "stella.html" },
     { date: "2026-12-29", text: "第4回 コンセプト設計のスライドを公開しました。動画は準備中です", href: "zoom.html?n=4" },
     { date: "2026-12-14", text: "第3回 感情②のアーカイブとスライドを公開しました", href: "zoom.html?n=3" },
     { date: "2026-11-30", text: "第2回 感情①のアーカイブとスライドを公開しました", href: "zoom.html?n=2" },
@@ -79,7 +80,7 @@ window.SITE = {
       title: "コンセプト設計", theme: "ホロスコープで、コンセプト設計（講義＋ワーク）",
       youtube: "", dur: "",
       /* apps：この回で使ったアプリの入口（動画の下に出る）。guide は使い方ページができたら入れる */
-      apps: [{ name: "Stella Scope", desc: ["カードを選んで進むと、自分のコンセプトと2027年のプランができるアプリ。", "自動で保存されるので、いつでも続きからひらけます"], url: "https://playfulsugahara.github.io/stella-scope/", guide: "" }],
+      apps: [{ name: "Stella Scope", desc: ["カードを選んで進むと、自分のコンセプトと2027年のプランができるアプリ。", "自動で保存されるので、いつでも続きからひらけます"], url: "https://playfulsugahara.github.io/stella-scope/", guide: "stella.html" }],
       slides: { dir: "slides/20261228", count: 25 },
       points: [
         "コンセプトは行動指針。「やる」「やらない」が選びやすくなって、自分が運転席に座る",
@@ -274,6 +275,9 @@ window.SITE = {
       desc: "感じたこと、思ったこと、今考えていることを、誰かに話してみる・伝えてみる。発信もそのひとつ" },
     { id: "w-gokigen", time: "5〜15分", tc: 5, isNew: true, name: "ごきげん", v: ["juyou", "ryunyu"], rec: false, item: "k-gokigen",
       desc: "自分が得たい体感を、一人で小さく叶えてあげるワーク" },
+    /* v（効くうつわ）はなし。「すべて」にだけ出る */
+    { id: "w-stella", isNew: true, name: "Stella Scope", v: [], rec: false, item: "k-stella",
+      desc: "カードを選んで進むと、自分のコンセプトと2027年のプランができるアプリ" },
   ],
 
   /* ---------- ライブラリ ----------
@@ -285,6 +289,8 @@ window.SITE = {
   ------------------------------------------------- */
   items: [
     /* --- ワーク（動画なし・要点ページだけ。type: "work"） --- */
+    /* 使い方ページは独立したページ（stella.html）。原本は 🌱コンセプトアプリ/使い方ページ/_build.py */
+    { id: "k-stella", term: "2期", type: "work", date: "2026-12-29", title: "Stella Scope の使い方", desc: "はじめかたから、言葉の直し方、困ったときまで。アプリの画面を見ながら進める使い方ガイド", tags: ["kiso"], url: "stella.html", kw: "ステラスコープ アプリ コンセプト プラン 合言葉 空に星を灯す MY CONCEPT MY PLAN バックアップ 紙飛行機 取扱説明書" },
     { id: "k-gokigen", term: "2期", type: "work", date: "2026-11-22", title: "ごきげん", desc: "自分が得たい体感を、一人で小さく叶えてあげるワーク", tags: ["juyou", "ryunyu"], url: "", kw: "ご機嫌 機嫌 自分を満たす 体感 一人時間 ひとり時間 先に叶える 花 ストレッチ 呼吸 アロマ お香 お茶" },
     { id: "k-output", term: "2期", type: "work", date: "2026-11-16", title: "アウトプット", desc: "感じたこと・思ったことを、誰かに話してみる・伝えてみるワーク。発信もそのひとつ", tags: ["chochiku", "juyou", "ryunyu"], url: "", kw: "アウトプット 発信 SNS 話す 伝える 表現 シェア" },
     { id: "k-yohaku", term: "2期", type: "work", date: "2026-11-16", title: "余白の設計", desc: "メンテナンス・休む・1人時間の予定を、先にスケジュールに入れるワーク", tags: ["chochiku", "juyou"], url: "", kw: "余白 休む 休息 1人時間 ひとり時間 メンテナンス スケジュール 予定" },

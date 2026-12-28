@@ -28,6 +28,7 @@
 
   /* YouTube の動画は、いきなり再生せず詳細ページ（item.html）へ */
   function detailHref(it) {
+    if (it.type === "work" && /\.html$/.test(it.url)) return it.url; /* 独立したページを持つもの（Stella Scope の使い方） */
     if (it.type === "work") return `item.html?id=${encodeURIComponent(it.id)}`; /* ワークは動画がなくても要点ページへ */
     if (it.url && ytId(it.url) && ["video", "radio", "archive"].includes(it.type)) return `item.html?id=${encodeURIComponent(it.id)}`;
     return it.url;
@@ -415,7 +416,7 @@
           <h3>${esc(w.name)}${w.isNew ? `<span class="new">NEW！</span>` : ""}</h3>
           ${w.time ? `<p class="wtime">⏱ ${esc(w.time)}</p>` : ""}
           <p class="${w.desc ? "" : "muted"}">${w.desc ? esc(w.desc) : "説明は準備中です。"}</p>
-          ${ok ? `<a class="btn" href="item.html?id=${encodeURIComponent(it.id)}">やり方を見る →</a>` : `<span class="badge wait">やり方は準備中</span>`}
+          ${ok ? `<a class="btn" href="${esc(ok)}">やり方を見る →</a>` : `<span class="badge wait">やり方は準備中</span>`}
         </li>`;
       }).join("");
       if (!list.length) $("#works").innerHTML = `<li class="muted" style="list-style:none">この組み合わせのワークはありません。</li>`;
