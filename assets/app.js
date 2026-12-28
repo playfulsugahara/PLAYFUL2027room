@@ -150,6 +150,12 @@
       ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="第${s.n}回 講義アーカイブ" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="row"><a class="btn ghost" href="${esc(s.youtube)}" target="_blank" rel="noopener">YouTubeで開く ↗</a>${s.dur ? `<span class="vdur">▶ 動画 ${esc(s.dur)}</span>` : ""}</p>`
       : `<div class="video wait"><p>講義の動画は準備中です。<br>アップされたら、ここで見られます。</p></div>`;
 
+    /* この回で使ったアプリ（sessions の apps: [{ name, desc, url, guide }]）。guide（使い方ページ）は空なら出さない */
+    if (s.apps && s.apps.length && $("#appsSec")) {
+      $("#appsSec").hidden = false;
+      $("#apps").innerHTML = s.apps.map((x) => `<p><b>${esc(x.name)}</b><br>${esc(x.desc)}</p><p class="row"><a class="btn blue" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)} をひらく ↗</a>${x.guide ? `<a class="btn ghost" href="${esc(x.guide)}">使い方を見る</a>` : ""}</p>`).join("");
+    }
+
     if (s.slides) slides(s.slides); else $("#slidesSec").hidden = true;
 
     if (s.points.length) $("#points").innerHTML = s.points.map((p) => `<li><span>${esc(p)}</span></li>`).join("");
