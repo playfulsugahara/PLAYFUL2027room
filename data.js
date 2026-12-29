@@ -78,7 +78,7 @@ window.SITE = {
     {
       n: 4, date: "2026-12-28", dow: "月", time: "21:00〜23:00",
       title: "コンセプト設計", theme: "ホロスコープで、コンセプト設計（講義＋ワーク）",
-      youtube: "https://youtu.be/3b1fOncAZ9E", dur: "約59分",
+      youtube: "https://youtu.be/C4PV1Z3SrVo", dur: "約59分",
       /* apps：この回で使ったアプリの入口（動画の下に出る）。guide は使い方ページができたら入れる */
       apps: [{ name: "Stella Scope", desc: ["カードを選んで進むと、自分のコンセプトと2027年のプランができるアプリ。", "自動で保存されるので、いつでも続きからひらけます"], url: "https://playfulsugahara.github.io/stella-scope/", guide: "stella.html" }],
       /* chapters：動画の目次。時刻は公開した動画（編集後）のもの。押すとその場面から再生 */
